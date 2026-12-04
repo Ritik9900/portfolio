@@ -118,6 +118,13 @@ export const education = {
 // Education. `short` is the two-line hero label.
 export const certifications = [
   {
+    name: 'Claude Certified Developer – Foundations',
+    short: ['Claude Certified', 'Developer – Foundations'],
+    issuer: 'Anthropic · Foundational · 2026',
+    badge: 'images/badges/claude-certified-developer.png',
+    url: 'https://www.credly.com/badges/662d2e75-2d3e-45e6-ac15-4f8731f3d284/public_url'
+  },
+  {
     name: 'Claude Certified Associate – Foundations',
     short: ['Claude Certified', 'Associate – Foundations'],
     issuer: 'Anthropic · Foundational · 2026',
