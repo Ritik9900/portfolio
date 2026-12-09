@@ -125,6 +125,13 @@ export const certifications = [
     url: 'https://www.credly.com/badges/9974cb6c-e6f5-4f4c-82cb-1af860bfac7b/public_url'
   },
   {
+    name: 'Claude Certified Architect – Foundations',
+    short: ['Claude Certified', 'Architect – Foundations'],
+    issuer: 'Anthropic · Foundational · 2026',
+    badge: 'images/badges/claude-certified-architect.png',
+    url: 'https://www.credly.com/badges/3f632afd-a3b5-43bb-aa98-2ada59f42103/public_url'
+  },
+  {
     name: 'Claude Certified Developer – Foundations',
     short: ['Claude Certified', 'Developer – Foundations'],
     issuer: 'Anthropic · Foundational · 2026',
