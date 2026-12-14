@@ -115,13 +115,15 @@ export const education = {
 }
 
 // Proctored certifications with an official badge image (in public/). Shown in the hero and in
-// Education. `short` is the two-line hero label.
+// Education. `short` is the two-line hero label; `group` and `label` drive the Education badge wall.
 export const certifications = [
   {
     name: 'Claude Certified Architect – Professional',
     short: ['Claude Certified', 'Architect – Professional'],
     issuer: 'Anthropic · Intermediate · 2026',
     badge: 'images/badges/claude-certified-architect-professional.png',
+    group: 'Anthropic · Claude Certified',
+    label: ['Architect', 'Professional'],
     url: 'https://www.credly.com/badges/dfc09c37-1505-46c9-b4ec-78bd43440d24/public_url'
   },
   {
@@ -129,6 +131,8 @@ export const certifications = [
     short: ['Claude Certified', 'Developer – Professional'],
     issuer: 'Anthropic · Intermediate · 2026',
     badge: 'images/badges/claude-certified-developer-professional.png',
+    group: 'Anthropic · Claude Certified',
+    label: ['Developer', 'Professional'],
     url: 'https://www.credly.com/badges/9974cb6c-e6f5-4f4c-82cb-1af860bfac7b/public_url'
   },
   {
@@ -136,6 +140,8 @@ export const certifications = [
     short: ['Claude Certified', 'Architect – Foundations'],
     issuer: 'Anthropic · Foundational · 2026',
     badge: 'images/badges/claude-certified-architect.png',
+    group: 'Anthropic · Claude Certified',
+    label: ['Architect', 'Foundations'],
     url: 'https://www.credly.com/badges/3f632afd-a3b5-43bb-aa98-2ada59f42103/public_url'
   },
   {
@@ -143,6 +149,8 @@ export const certifications = [
     short: ['Claude Certified', 'Developer – Foundations'],
     issuer: 'Anthropic · Foundational · 2026',
     badge: 'images/badges/claude-certified-developer.png',
+    group: 'Anthropic · Claude Certified',
+    label: ['Developer', 'Foundations'],
     url: 'https://www.credly.com/badges/662d2e75-2d3e-45e6-ac15-4f8731f3d284/public_url'
   },
   {
@@ -150,6 +158,8 @@ export const certifications = [
     short: ['Claude Certified', 'Associate – Foundations'],
     issuer: 'Anthropic · Foundational · 2026',
     badge: 'images/badges/claude-certified-associate.png',
+    group: 'Anthropic · Claude Certified',
+    label: ['Associate', 'Foundations'],
     url: 'https://www.credly.com/badges/4fc22094-4d7e-4040-86c8-a2a5754d5d19/public_url'
   },
   {
@@ -157,6 +167,8 @@ export const certifications = [
     short: ['AWS Certified', 'AI Practitioner'],
     issuer: 'Amazon Web Services · Foundational · 2026',
     badge: 'images/badges/aws-ai-practitioner.png',
+    group: 'Cloud & data',
+    label: ['AI Practitioner', 'AWS · Foundational'],
     url: 'https://www.credly.com/badges/9d60a485-2423-4356-9711-7c7c8f17e413/public_url'
   },
   {
@@ -164,6 +176,8 @@ export const certifications = [
     short: ['Microsoft Certified', 'SQL AI Developer Associate'],
     issuer: 'Microsoft · Associate',
     badge: 'images/badges/microsoft-certified-associate.svg',
+    group: 'Cloud & data',
+    label: ['SQL AI Developer', 'Microsoft · Associate'],
     url: 'https://learn.microsoft.com/api/credentials/share/en-us/RitikRanjan-2755/5F3F19AA5241EE7C?sharingId=48F96758124519CF'
   }
 ]

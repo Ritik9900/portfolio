@@ -27,19 +27,32 @@
           <img :src="photo" alt="Ritik at the IIT Madras entrance sign" class="photo" width="1400" height="1050" loading="lazy" />
         </div>
 
-        <h3 class="sub">Certifications</h3>
-        <ul class="certs">
-          <li v-for="c in certifications" :key="c.name">
-            <a :href="c.url" target="_blank" rel="noopener" class="cert" :aria-label="`${c.name} — view credential (opens in a new tab)`">
-              <img :src="asset(c.badge)" alt="" width="88" height="88" loading="lazy" class="cert-badge" />
-              <span class="cert-text">
-                <span class="cert-name">{{ c.name }}</span>
-                <span class="cert-issuer">{{ c.issuer }}</span>
-                <span class="cert-verify">Verify credential <Icon name="arrow-up-right" :size="13" /></span>
-              </span>
-            </a>
-          </li>
-        </ul>
+        <div class="sub sub-row">
+          <h3>Certifications <span class="count mono">{{ certifications.length }}</span></h3>
+          <p class="hint">Select a badge to verify it</p>
+        </div>
+        <div class="cert-wall">
+          <section v-for="g in certGroups" :key="g.name" class="cert-group" :aria-label="g.name">
+            <h4 class="k">{{ g.name }}</h4>
+            <ul class="certs">
+              <li v-for="c in g.items" :key="c.name">
+                <a
+                  :href="c.url"
+                  target="_blank"
+                  rel="noopener"
+                  class="cert"
+                  :title="`${c.name} · ${c.issuer}`"
+                  :aria-label="`${c.name}, ${c.issuer} — verify credential (opens in a new tab)`"
+                >
+                  <Icon name="arrow-up-right" :size="14" class="cert-go" />
+                  <img :src="asset(c.badge)" alt="" width="84" height="84" loading="lazy" class="cert-badge" />
+                  <span class="cert-name">{{ c.label[0] }}</span>
+                  <span class="cert-level">{{ c.label[1] }}</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
 
         <h3 class="sub">Courses &amp; programs</h3>
         <ul class="courses">
@@ -72,6 +85,14 @@ import { certifications, courses, education, skills } from '../../data/profile.j
 
 const photo = `${import.meta.env.BASE_URL}${education.photo}`
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
+
+// Groups in order of first appearance, keeping the data order inside each group.
+const certGroups = Object.values(
+  certifications.reduce((acc, c) => {
+    ;(acc[c.group] ??= { name: c.group, items: [] }).items.push(c)
+    return acc
+  }, {})
+)
 </script>
 
 <style scoped>
@@ -152,62 +173,132 @@ h3 {
   font-size: 1rem;
 }
 
-.certs {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.sub-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 16px;
 }
 
-.cert {
-  display: flex;
+.sub-row h3 {
+  font-size: 1rem;
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  height: 100%;
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  gap: 8px;
+}
+
+.count {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: var(--text-2);
   background: var(--surface);
-  transition: border-color 0.15s ease;
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
-.cert:hover {
-  border-color: var(--accent);
-}
-
-.cert-badge {
-  flex-shrink: 0;
-  width: 88px;
-  height: 88px;
-  object-fit: contain;
-}
-
-.cert-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.cert-name {
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.cert-issuer {
+.hint {
   font-size: 0.8125rem;
   color: var(--text-3);
 }
 
-.cert-verify {
-  margin-top: 6px;
-  display: inline-flex;
+.cert-wall {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.cert-group {
+  padding: 18px 20px 14px;
+}
+
+.cert-group + .cert-group {
+  border-top: 1px solid var(--border);
+}
+
+.cert-group .k {
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.certs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 3px;
-  font-size: 0.8125rem;
-  font-weight: 550;
+  height: 100%;
+  padding: 14px 8px 12px;
+  border-radius: calc(var(--radius) - 2px);
+  text-align: center;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cert:hover,
+.cert:focus-visible {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.cert-badge {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  transition: transform 0.2s ease;
+}
+
+.cert:hover .cert-badge {
+  transform: translateY(-2px);
+}
+
+.cert-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cert-level {
+  font-size: 0.75rem;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+.cert-go {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--text-3);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.cert:hover .cert-go,
+.cert:focus-visible .cert-go {
+  opacity: 1;
   color: var(--accent);
+}
+
+.cert:hover .cert-name {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-badge {
+    transition: none;
+  }
+
+  .cert:hover .cert-badge {
+    transform: none;
+  }
 }
 
 .courses {
@@ -270,10 +361,27 @@ a.course:hover .course-go {
   color: var(--accent);
 }
 
+@media (max-width: 960px) {
+  .certs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
-  .certs,
   .courses {
     grid-template-columns: 1fr;
+  }
+
+  .certs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cert-group {
+    padding: 16px 12px 10px;
+  }
+
+  .hint {
+    display: none;
   }
 
   .skill {
@@ -288,6 +396,24 @@ a.course:hover .course-go {
   .photo {
     max-width: 420px;
   }
+}
 
+@media (max-width: 480px) {
+  .certs {
+    gap: 4px;
+  }
+
+  .cert {
+    padding: 12px 4px 10px;
+  }
+
+  .cert-badge {
+    width: 68px;
+    height: 68px;
+  }
+
+  .cert-name {
+    font-size: 0.8125rem;
+  }
 }
 </style>
